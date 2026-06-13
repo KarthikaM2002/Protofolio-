@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karthika M | Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --surface: #131929;
+      --card: #1a2236;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --border: #1f2d45;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11,15,26,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 6vw; height: 60px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent2); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 6vw 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 680px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      color: var(--muted); font-size: 1.05rem;
+      max-width: 520px; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 28px;
+      border-radius: 8px; font-weight: 500;
+      font-size: 0.92rem; text-decoration: none;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #5a52e0; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS */
+    section { padding: 80px 6vw; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700; margin-bottom: 40px;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .skill-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 14px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: rgba(108,99,255,0.1);
+      border: 1px solid rgba(108,99,255,0.2);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .project-icon {
+      width: 44px; height: 44px;
+      background: rgba(108,99,255,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 16px;
+    }
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .project-card p {
+      color: var(--muted); font-size: 0.88rem;
+      margin-bottom: 18px; line-height: 1.6;
+    }
+    .project-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .stack-tag {
+      background: rgba(0,212,170,0.1);
+      border: 1px solid rgba(0,212,170,0.2);
+      color: var(--accent2);
+      border-radius: 4px; padding: 2px 8px;
+      font-size: 0.75rem; font-weight: 500;
+    }
+    .project-link {
+      color: var(--accent); font-size: 0.85rem;
+      text-decoration: none; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* EDUCATION */
+    #education { background: var(--surface); }
+    .edu-list { display: flex; flex-direction: column; gap: 20px; }
+    .edu-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 8px;
+    }
+    .edu-item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 600;
+    }
+    .edu-item p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .edu-year {
+      color: var(--accent2); font-size: 0.82rem;
+      font-weight: 500; white-space: nowrap;
+    }
+
+    /* CERTIFICATIONS */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .cert-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cert-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent2); flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 50px 40px;
+      max-width: 540px; margin: 0 auto;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 28px; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--text); text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 18px;
+      font-size: 0.9rem; transition: border-color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 28px;
+      color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 4vw; }
+      .nav-links { gap: 16px; }
+      section { padding: 60px 4vw; }
+      .hero { padding: 90px 4vw 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">KM</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">👩‍💻 Open to Opportunities</div>
+    <h1>Hi, I'm <span>Karthika M</span><br/>Full Stack Developer</h1>
+    <p>I build responsive web apps using HTML, CSS, JavaScript, React.js, Node.js and more. Currently interning at TVK Technologies, Hyderabad.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Know</div>
+  <div class="section-title">Skills & Tools</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>Web Technologies</h4>
+      <div class="skill-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Flexbox</span>
+        <span class="tag">Bootstrap</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Programming</h4>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Frontend</h4>
+      <div class="skill-tags">
+        <span class="tag">React.js</span>
+        <span class="tag">React Hooks</span>
+        <span class="tag">React Router</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Backend & Database</h4>
+      <div class="skill-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">SQL</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Tools</h4>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">VS Code</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've Built</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">✅</div>
+      <h3>Todo Web Application</h3>
+      <p>A responsive To-Do List app with dynamic DOM manipulation and local storage. Supports adding, editing, and deleting tasks.</p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+      </div>
+      <a href="https://todoappcreated.ccbp.tech" target="_blank" class="project-link">🔗 Live Demo →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🎬</div>
+      <h3>Movies Data Application</h3>
+      <p>A REST API for movie data management built with Node.js and Express. Supports full CRUD operations — add, view, update, and delete movies.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Express.js</span>
+        <span class="stack-tag">GitHub</span>
+      </div>
+      <a href="https://github.com/KarthikaM2002/Movies-Data---Nxt-Wave" target="_blank" class="project-link">🔗 GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🐦</div>
+      <h3>Twitter Application</h3>
+      <p>A Twitter-like backend with user authentication, tweet management, and features like registration, login, post/like/delete tweets, and feed view.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Express.js</span>
+        <span class="stack-tag">MongoDB</span>
+      </div>
+      <a href="https://github.com/KarthikaM2002/twitter" target="_blank" class="project-link">🔗 GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">My Background</div>
+  <div class="section-title">Education</div>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div>
+        <h4>Full Stack Developer Training</h4>
+        <p>NxtWave, Hyderabad — HTML, CSS, JS, React, Node.js, Express, SQL, MongoDB</p>
+      </div>
+      <span class="edu-year">2022 – 2024</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h4>MSc – Botany</h4>
+        <p>Government Arts College</p>
+      </div>
+      <span class="edu-year">2022 – 2024</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h4>BSc – Botany</h4>
+        <p>Adhiyaman Arts and Science College for Women</p>
+      </div>
+      <span class="edu-year">2019 – 2022</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h4>Higher Secondary – Science</h4>
+        <p>Govt Girls Higher Secondary School</p>
+      </div>
+      <span class="edu-year">2017 – 2019</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-item"><span class="cert-dot"></span>Full Stack Web Development</div>
+    <div class="cert-item"><span class="cert-dot"></span>Python Programming</div>
+    <div class="cert-item"><span class="cert-dot"></span>JavaScript</div>
+    <div class="cert-item"><span class="cert-dot"></span>SQL & Database Management</div>
+    <div class="cert-item"><span class="cert-dot"></span>Developer Foundations — GitHub & CLI</div>
+    <div class="cert-item"><span class="cert-dot"></span>Node.js</div>
+    <div class="cert-item"><span class="cert-dot"></span>AWS Certification by Amazon</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Contact Me</div>
+  <div class="contact-box">
+    <p>I'm open to full-time roles, internships, and freelance projects. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:karthikamurugan0824@gmail.com" class="contact-link">
+        📧 karthikamurugan0824@gmail.com
+      </a>
+      <a href="tel:+916383479865" class="contact-link">
+        📞 +91 6383479865
+      </a>
+      <a href="https://github.com/KarthikaM2002" target="_blank" class="contact-link">
+        💻 github.com/KarthikaM2002
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Karthika M · Built with HTML & CSS
+</footer>
+
+</body>
+</html>
